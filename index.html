@@ -59,16 +59,21 @@
             padding: 56px 20px 64px;
             background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
         }
-        .avatar {
-            width: 128px;
-            height: 128px;
+        .avatar-box {
+            width: 124px;
+            height: 124px;
             border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #ffffff;
-            box-shadow: 0 8px 20px rgba(190, 24, 93, 0.2);
+            background: linear-gradient(135deg, #ec4899, #be185d);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 800;
             margin: 0 auto 18px;
-            display: block;
-            background: #fbcfe8;
+            border: 4px solid #ffffff;
+            box-shadow: 0 8px 20px rgba(190, 24, 93, 0.22);
+            letter-spacing: 1px;
         }
         .badges {
             display: flex;
@@ -103,40 +108,58 @@
         .btn:hover { background: var(--primary-dark); }
 
         section { padding: 56px 8%; }
-        .section-banner {
-            width: 100%;
-            height: 170px;
-            object-fit: cover;
+        .banner-box {
             border-radius: 14px;
-            margin-bottom: 20px;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-            border: 1px solid var(--border);
-            display: block;
+            padding: 24px 20px;
+            margin-bottom: 22px;
+            color: #ffffff;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(190, 24, 93, 0.16);
         }
+        .banner-goals { background: linear-gradient(135deg, #be185d 0%, #db2777 55%, #f472b6 100%); }
+        .banner-skills { background: linear-gradient(135deg, #9d174d 0%, #be185d 55%, #ec4899 100%); }
+        .banner-projects { background: linear-gradient(135deg, #831843 0%, #db2777 55%, #fb7185 100%); }
+        .banner-box .banner-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .banner-box h4 { font-size: 1.35rem; margin-bottom: 4px; }
+        .banner-box p { font-size: 0.95rem; color: #fce7f3; }
+
         h3.title { text-align: center; font-size: 1.65rem; margin-bottom: 32px; color: var(--primary-dark); }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 
         .card {
             background: var(--card);
-            padding: 20px;
+            padding: 22px;
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             border: 1px solid var(--border);
             transition: transform 0.2s;
-            overflow: hidden;
         }
         .card:hover { transform: translateY(-4px); }
         .card.highlight {
             border-top: 4px solid var(--primary);
             background: linear-gradient(180deg, #fff5fa 0%, #ffffff 35%);
         }
-        .card-img {
+        .thumb-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             width: 100%;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 8px;
+            height: 92px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border: 1px solid #fbcfe8;
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            font-weight: 700;
             margin-bottom: 14px;
-            display: block;
         }
         .card h4 { font-size: 1.15rem; margin-bottom: 10px; color: #0f172a; }
         .card p { color: var(--muted); font-size: 0.96rem; }
@@ -150,10 +173,9 @@
             nav { width: 100%; justify-content: flex-start; gap: 6px 10px; }
             nav a { font-size: 0.88rem; padding: 4px 6px; }
             .hero { padding: 44px 16px 52px; }
-            .avatar { width: 112px; height: 112px; }
+            .avatar-box { width: 108px; height: 108px; font-size: 1.9rem; }
             .hero h1 { font-size: 1.7rem; }
             section { padding: 44px 5%; }
-            .section-banner { height: 130px; }
         }
     </style>
 </head>
@@ -171,8 +193,7 @@
     </header>
 
     <div class="hero" id="about">
-        <!-- Ảnh đại diện -->
-        <img class="avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23f472b6'/><stop offset='100%25' stop-color='%23be185d'/></linearGradient></defs><rect width='200' height='200' fill='url(%23g)'/><circle cx='100' cy='76' r='36' fill='%23fff1f2'/><path d='M38 188c6-38 32-56 62-56s56 18 62 56' fill='%23fff1f2'/><text x='100' y='84' font-family='sans-serif' font-size='22' font-weight='bold' fill='%23be185d' text-anchor='middle'>PD</text></svg>" alt="Ảnh đại diện Nguyễn Đoàn Phương Duyên">
+        <div class="avatar-box" aria-label="Ảnh đại diện Nguyễn Đoàn Phương Duyên">PD</div>
         <div class="badges">
             <span class="badge">🎓 Tuyển sinh Đại học</span>
             <span class="badge">🏆 Xin học bổng</span>
@@ -184,8 +205,11 @@
     </div>
 
     <section id="goals">
-        <!-- Banner Mục tiêu -->
-        <img class="section-banner" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260'><defs><linearGradient id='bg1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23be185d'/><stop offset='55%25' stop-color='%23db2777'/><stop offset='100%25' stop-color='%23f472b6'/></linearGradient></defs><rect width='1200' height='260' fill='url(%23bg1)'/><circle cx='1080' cy='40' r='140' fill='%23ffffff' fill-opacity='0.12'/><circle cx='140' cy='230' r='110' fill='%23ffffff' fill-opacity='0.1'/><text x='600' y='118' font-family='Segoe UI, sans-serif' font-size='40' font-weight='bold' fill='%23ffffff' text-anchor='middle'>ĐỊNH HƯỚNG &amp; MỤC TIÊU TƯƠNG LAI</text><text x='600' y='166' font-family='Segoe UI, sans-serif' font-size='22' fill='%23fce7f3' text-anchor='middle'>Tuyển sinh Đại học • Xin học bổng • Cơ hội việc làm</text></svg>" alt="Banner Mục tiêu trọng tâm">
+        <div class="banner-box banner-goals">
+            <span class="banner-tag">BANNER MỤC TIÊU</span>
+            <h4>Định hướng học tập &amp; phát triển bản thân</h4>
+            <p>Tuyển sinh Đại học • Xin học bổng • Tìm kiếm việc làm</p>
+        </div>
         <h3 class="title">Mục tiêu trọng tâm</h3>
         <div class="grid">
             <div class="card highlight">
@@ -204,62 +228,11 @@
     </section>
 
     <section id="skills" style="background: #f1f5f9;">
-        <!-- Banner Kỹ năng -->
-        <img class="section-banner" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260'><defs><linearGradient id='bg2' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23831843'/><stop offset='50%25' stop-color='%23be185d'/><stop offset='100%25' stop-color='%23ec4899'/></linearGradient></defs><rect width='1200' height='260' fill='url(%23bg2)'/><circle cx='180' cy='50' r='130' fill='%23ffffff' fill-opacity='0.1'/><circle cx='1040' cy='220' r='120' fill='%23ffffff' fill-opacity='0.12'/><text x='600' y='118' font-family='Segoe UI, sans-serif' font-size='40' font-weight='bold' fill='%23ffffff' text-anchor='middle'>KỸ NĂNG HỌC TẬP &amp; TIN HỌC</text><text x='600' y='166' font-family='Segoe UI, sans-serif' font-size='22' fill='%23fce7f3' text-anchor='middle'>Tư duy hệ thống • Công nghệ số • Làm việc nhóm hiệu quả</text></svg>" alt="Banner Kỹ năng và Thế mạnh">
+        <div class="banner-box banner-skills">
+            <span class="banner-tag">BANNER KỸ NĂNG</span>
+            <h4>Năng lực nền tảng &amp; công nghệ số</h4>
+            <p>Kiến thức môn học • Tin học văn phòng &amp; Web • Làm việc nhóm</p>
+        </div>
         <h3 class="title">Kỹ năng &amp; Thế mạnh</h3>
         <div class="grid">
             <div class="card">
-                <h4>📚 Nền tảng học tập</h4>
-                <p>Nắm vững kiến thức các môn học chính, chủ động ôn tập và tổng hợp tài liệu phục vụ học tập và xét tuyển.</p>
-            </div>
-            <div class="card">
-                <h4>💻 Kỹ năng Tin học</h4>
-                <p>Sử dụng thành thạo tin học văn phòng, thiết kế slide thuyết trình, lập trình web cơ bản (HTML/CSS/JS) và đưa web lên GitHub Pages.</p>
-            </div>
-            <div class="card">
-                <h4>🤝 Kỹ năng làm việc &amp; Thích nghi</h4>
-                <p>Làm việc nhóm hiệu quả, quản lý thời gian tốt và nhanh chóng tiếp thu công cụ, quy trình mới trong học tập lẫn công việc.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects">
-        <!-- Banner Dự án -->
-        <img class="section-banner" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260'><defs><linearGradient id='bg3' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%239d174d'/><stop offset='50%25' stop-color='%23db2777'/><stop offset='100%25' stop-color='%23fb7185'/></linearGradient></defs><rect width='1200' height='260' fill='url(%23bg3)'/><circle cx='980' cy='60' r='135' fill='%23ffffff' fill-opacity='0.12'/><circle cx='220' cy='210' r='105' fill='%23ffffff' fill-opacity='0.1'/><text x='600' y='118' font-family='Segoe UI, sans-serif' font-size='40' font-weight='bold' fill='%23ffffff' text-anchor='middle'>SẢN PHẨM &amp; DỰ ÁN TIÊU BIỂU</text><text x='600' y='166' font-family='Segoe UI, sans-serif' font-size='22' fill='%23fce7f3' text-anchor='middle'>Tổng hợp sản phẩm học tập, thiết kế và lập trình web lớp 12C1</text></svg>" alt="Banner Sản phẩm và Dự án tiêu biểu">
-        <h3 class="title">Sản phẩm &amp; Dự án tiêu biểu</h3>
-        <div class="grid">
-            <div class="card">
-                <img class="card-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'><defs><linearGradient id='c1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23fce7f3'/><stop offset='100%25' stop-color='%23fbcfe8'/></linearGradient></defs><rect width='600' height='300' fill='url(%23c1)'/><rect x='130' y='55' width='340' height='190' rx='14' fill='%23ffffff' stroke='%23f472b6' stroke-width='4'/><rect x='160' y='88' width='160' height='18' rx='6' fill='%23db2777'/><rect x='160' y='122' width='270' height='12' rx='6' fill='%23f9a8d4'/><rect x='160' y='146' width='220' height='12' rx='6' fill='%23f9a8d4'/><rect x='160' y='182' width='110' height='34' rx='8' fill='%23be185d'/></svg>" alt="Slide Thuyết trình và Poster Chuyên đề">
-                <h4>Slide Thuyết trình &amp; Poster Chuyên đề</h4>
-                <p>Thiết kế bài trình chiếu và poster trực quan trình bày các chủ đề học tập, giúp phần thuyết trình trên lớp mạch lạc và dễ theo dõi.</p>
-            </div>
-            <div class="card">
-                <img class="card-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'><defs><linearGradient id='c2' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23fdf2f8'/><stop offset='100%25' stop-color='%23f5d0fe'/></linearGradient></defs><rect width='600' height='300' fill='url(%23c2)'/><line x1='300' y1='150' x2='160' y2='85' stroke='%23db2777' stroke-width='5'/><line x1='300' y1='150' x2='440' y2='85' stroke='%23db2777' stroke-width='5'/><line x1='300' y1='150' x2='160' y2='215' stroke='%23db2777' stroke-width='5'/><line x1='300' y1='150' x2='440' y2='215' stroke='%23db2777' stroke-width='5'/><circle cx='300' cy='150' r='42' fill='%23be185d'/><circle cx='160' cy='85' r='26' fill='%23f472b6'/><circle cx='440' cy='85' r='26' fill='%23f472b6'/><circle cx='160' cy='215' r='26' fill='%23f472b6'/><circle cx='440' cy='215' r='26' fill='%23f472b6'/></svg>" alt="Sơ đồ Tư duy và Bản đồ Khái niệm">
-                <h4>Sơ đồ Tư duy &amp; Bản đồ Khái niệm</h4>
-                <p>Hệ thống hóa kiến thức môn học thành các nhánh ý chính, mốc thời gian và mối liên hệ rõ ràng để ôn tập nhanh trước kỳ thi.</p>
-            </div>
-            <div class="card">
-                <img class="card-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'><defs><linearGradient id='c3' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23ffe4e6'/><stop offset='100%25' stop-color='%23fce7f3'/></linearGradient></defs><rect width='600' height='300' fill='url(%23c3)'/><rect x='175' y='45' width='250' height='210' rx='14' fill='%23ffffff' stroke='%23e11d48' stroke-width='4'/><rect x='205' y='80' width='190' height='16' rx='6' fill='%23be185d'/><rect x='205' y='115' width='170' height='12' rx='6' fill='%23fda4af'/><rect x='205' y='142' width='185' height='12' rx='6' fill='%23fda4af'/><rect x='205' y='169' width='150' height='12' rx='6' fill='%23fda4af'/><rect x='205' y='196' width='175' height='12' rx='6' fill='%23fda4af'/></svg>" alt="Sổ tay Tổng hợp và Đề cương Ôn tập">
-                <h4>Sổ tay Tổng hợp &amp; Đề cương Ôn tập</h4>
-                <p>Biên soạn tài liệu tóm tắt trọng tâm, câu hỏi luyện tập và ghi chú kiến thức cốt lõi phục vụ quá trình ôn luyện lớp 12.</p>
-            </div>
-            <div class="card">
-                <img class="card-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'><defs><linearGradient id='c4' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23fae8ff'/><stop offset='100%25' stop-color='%23fce7f3'/></linearGradient></defs><rect width='600' height='300' fill='url(%23c4)'/><rect x='120' y='50' width='360' height='200' rx='14' fill='%231e293b'/><circle cx='148' cy='74' r='7' fill='%23fb7185'/><circle cx='170' cy='74' r='7' fill='%23fbbf24'/><circle cx='192' cy='74' r='7' fill='%2334d399'/><text x='300' y='165' font-family='monospace' font-size='34' font-weight='bold' fill='%23f472b6' text-anchor='middle'>&lt;Portfolio /&gt;</text></svg>" alt="Trang Web Giới thiệu Bản thân">
-                <h4>Trang Web Giới thiệu Bản thân</h4>
-                <p>Tự xây dựng giao diện hồ sơ cá nhân bằng HTML, CSS, JavaScript và xuất bản trực tuyến trên GitHub Pages để chia sẻ thông tin.</p>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contact">
-        <p><strong>Nguyễn Đoàn Phương Duyên</strong> • Lớp 12C1 (2026 - 2027)</p>
-        <p class="sub">Email: phuongduyen12c1@gmail.com | Hồ sơ năng lực cá nhân</p>
-    </footer>
-
-    <script>
-        function sayHello() {
-            alert("Cảm ơn bạn đã ghé thăm Portfolio của Nguyễn Đoàn Phương Duyên! Liên hệ qua email ở cuối trang nhé.");
-        }
-    </script>
-</body>
-</html>
