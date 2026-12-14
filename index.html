@@ -3,16 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Cá Nhân - Nguyễn Đoàn Phương Duyên</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Portfolio cá nhân của Nguyễn Đoàn Phương Duyên</title>
+    <script>
+        if (!window.location.search.includes('v=12')) {
+            const sep = window.location.search ? '&' : '?';
+            window.location.replace(window.location.pathname + window.location.search + sep + 'v=12' + window.location.hash);
+        }
+    </script>
     <style>
         :root {
             --primary: #db2777;
-            --primary-dark: #be185d;
-            --accent-bg: #fdf2f8;
-            --bg: #f8fafc;
+            --primary-dark: #9d174d;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --dark-bar: #18181b;
+            --bg: #ffffff;
+            --soft-bg: #f8fafc;
             --text: #1e293b;
             --muted: #475569;
-            --card: #ffffff;
             --border: #e2e8f0;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
@@ -20,219 +29,409 @@
         body { background: var(--bg); color: var(--text); line-height: 1.65; }
 
         header {
-            background: var(--card);
-            padding: 14px 8%;
+            background: var(--dark-bar);
+            color: #ffffff;
+            padding: 14px 6%;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 14px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            gap: 12px;
             position: sticky;
             top: 0;
-            z-index: 20;
+            z-index: 30;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
         }
-        header h2 {
-            color: var(--primary);
-            font-size: 1.12rem;
-            white-space: nowrap;
-            letter-spacing: 0.3px;
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #f472b6;
+            line-height: 1.15;
+            letter-spacing: 0.4px;
         }
         nav {
             display: flex;
             flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 8px 14px;
+            gap: 8px 16px;
         }
         nav a {
+            color: #f8fafc;
             text-decoration: none;
-            color: var(--text);
             font-weight: 600;
             font-size: 0.92rem;
             padding: 4px 6px;
             border-radius: 6px;
-            white-space: nowrap;
         }
-        nav a:hover { color: var(--primary); background: var(--accent-bg); }
+        nav a:hover {
+            color: #f472b6;
+            background: rgba(255, 255, 255, 0.08);
+        }
 
         .hero {
+            background: linear-gradient(135deg, #500724 0%, #831843 45%, #be185d 100%);
+            color: #ffffff;
             text-align: center;
-            padding: 56px 20px 64px;
-            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            padding: 52px 20px 54px;
         }
-        .avatar-box {
-            width: 124px;
-            height: 124px;
+        .avatar-img {
+            width: 132px;
+            height: 132px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #ec4899, #be185d);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            font-weight: 800;
-            margin: 0 auto 18px;
+            object-fit: cover;
             border: 4px solid #ffffff;
-            box-shadow: 0 8px 20px rgba(190, 24, 93, 0.22);
-            letter-spacing: 1px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            margin: 0 auto 18px;
+            display: block;
+            background: #fbcfe8;
         }
-        .badges {
+        .hero h1 {
+            font-size: 2.15rem;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            font-weight: 800;
+        }
+        .hero p {
+            max-width: 620px;
+            margin: 0 auto 26px;
+            color: #fce7f3;
+            font-size: 1.03rem;
+        }
+        .hero-actions {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 18px;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
         }
-        .badge {
-            background: var(--card);
-            color: var(--primary-dark);
-            border: 1px solid #fbcfe8;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            box-shadow: 0 2px 6px rgba(219,39,119,0.08);
-        }
-        .hero h1 { font-size: 2.15rem; margin-bottom: 12px; color: #0f172a; }
-        .hero p { font-size: 1.05rem; color: var(--muted); max-width: 680px; margin: 0 auto 24px; }
-        .btn {
-            background: var(--primary);
-            color: #fff;
-            padding: 12px 24px;
+        .btn-main {
+            background: var(--accent);
+            color: #111827;
             border: none;
-            border-radius: 8px;
+            padding: 13px 26px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
             cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            transition: 0.25s;
-        }
-        .btn:hover { background: var(--primary-dark); }
-
-        section { padding: 56px 8%; }
-        .banner-box {
-            border-radius: 14px;
-            padding: 24px 20px;
-            margin-bottom: 22px;
-            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            min-width: 230px;
             text-align: center;
-            box-shadow: 0 6px 18px rgba(190, 24, 93, 0.16);
         }
-        .banner-goals { background: linear-gradient(135deg, #be185d 0%, #db2777 55%, #f472b6 100%); }
-        .banner-skills { background: linear-gradient(135deg, #9d174d 0%, #be185d 55%, #ec4899 100%); }
-        .banner-projects { background: linear-gradient(135deg, #831843 0%, #db2777 55%, #fb7185 100%); }
-        .banner-box .banner-tag {
+        .btn-main:hover { background: var(--accent-dark); color: #ffffff; }
+        .btn-outline {
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 11px 26px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            min-width: 230px;
+            text-align: center;
+        }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.14); }
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            flex-wrap: wrap;
+        }
+        .social-row span {
+            background: rgba(15, 23, 42, 0.35);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        section { padding: 48px 6%; }
+        .banner-img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 26px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+            border: 1px solid var(--border);
+            display: block;
+        }
+
+        .intro-box { text-align: center; max-width: 680px; margin: 0 auto; }
+        .intro-box h2 {
+            color: var(--primary);
+            font-size: 1.95rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+        .intro-box p { color: var(--muted); margin-bottom: 16px; font-size: 1rem; }
+        .btn-resume {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 0.82rem;
+            margin-top: 8px;
+            background: var(--accent);
+            color: #111827;
+            padding: 13px 24px;
+            border-radius: 6px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .btn-resume:hover { background: var(--accent-dark); color: #ffffff; }
+
+        .skills-wrap {
+            background: var(--soft-bg);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .section-heading {
+            text-align: center;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 28px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        .section-heading::after {
+            content: "";
+            display: block;
+            width: 86px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .skill-item { margin-bottom: 20px; }
+        .skill-top {
+            display: flex;
+            justify-content: space-between;
             font-weight: 700;
             margin-bottom: 8px;
+            color: #0f172a;
         }
-        .banner-box h4 { font-size: 1.35rem; margin-bottom: 4px; }
-        .banner-box p { font-size: 0.95rem; color: #fce7f3; }
-
-        h3.title { text-align: center; font-size: 1.65rem; margin-bottom: 32px; color: var(--primary-dark); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-
-        .card {
-            background: var(--card);
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            border: 1px solid var(--border);
-            transition: transform 0.2s;
-        }
-        .card:hover { transform: translateY(-4px); }
-        .card.highlight {
-            border-top: 4px solid var(--primary);
-            background: linear-gradient(180deg, #fff5fa 0%, #ffffff 35%);
-        }
-        .thumb-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+        .skill-percent { color: var(--accent-dark); font-weight: 800; }
+        .progress-track {
             width: 100%;
-            height: 92px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
-            border: 1px solid #fbcfe8;
-            color: var(--primary-dark);
-            font-size: 1.8rem;
-            font-weight: 700;
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #db2777, #f59e0b);
+            border-radius: 999px;
+        }
+
+        .career-box {
+            margin-top: 28px;
+            background: #f1f5f9;
+            border-radius: 14px;
+            padding: 26px 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .career-box h3 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #0f172a;
             margin-bottom: 14px;
         }
-        .card h4 { font-size: 1.15rem; margin-bottom: 10px; color: #0f172a; }
-        .card p { color: var(--muted); font-size: 0.96rem; }
+        .career-box p { color: var(--muted); font-size: 0.98rem; max-width: 640px; margin: 0 auto; }
 
-        footer { text-align: center; padding: 24px 16px; background: #1e293b; color: #fff; margin-top: 24px; }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border);
+        }
+        .project-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--border);
+        }
+        .project-body { padding: 20px; }
+        .project-body h4 { font-size: 1.2rem; color: #0f172a; margin-bottom: 6px; }
+        .tech-line {
+            color: var(--accent-dark);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        .project-body p { color: var(--muted); font-size: 0.96rem; margin-bottom: 16px; }
+        .btn-live {
+            display: inline-block;
+            background: var(--accent);
+            color: #111827;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        .btn-live:hover { background: var(--accent-dark); color: #ffffff; }
+
+        footer {
+            background: var(--dark-bar);
+            color: #ffffff;
+            text-align: center;
+            padding: 26px 16px;
+            margin-top: 20px;
+        }
         footer p { font-size: 0.95rem; }
-        footer .sub { margin-top: 6px; font-size: 0.88rem; color: #cbd5e1; }
+        footer .sub { color: #cbd5e1; font-size: 0.86rem; margin-top: 6px; }
 
         @media (max-width: 640px) {
-            header { flex-direction: column; align-items: flex-start; padding: 12px 5%; gap: 8px; }
-            nav { width: 100%; justify-content: flex-start; gap: 6px 10px; }
-            nav a { font-size: 0.88rem; padding: 4px 6px; }
-            .hero { padding: 44px 16px 52px; }
-            .avatar-box { width: 108px; height: 108px; font-size: 1.9rem; }
-            .hero h1 { font-size: 1.7rem; }
-            section { padding: 44px 5%; }
+            .banner-img { height: 140px; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h2>NGUYỄN ĐOÀN PHƯƠNG DUYÊN</h2>
+        <div class="brand">Phương<br>Duyên</div>
         <nav>
-            <a href="#about">Giới thiệu</a>
-            <a href="#goals">Mục tiêu</a>
-            <a href="#skills">Kỹ năng</a>
+            <a href="#about">Về bản thân</a>
+            <a href="#skills">Tóm tắt</a>
             <a href="#projects">Dự án</a>
             <a href="#contact">Liên hệ</a>
         </nav>
     </header>
 
-    <div class="hero" id="about">
-        <div class="avatar-box" aria-label="Ảnh đại diện Nguyễn Đoàn Phương Duyên">PD</div>
-        <div class="badges">
-            <span class="badge">🎓 Tuyển sinh Đại học</span>
-            <span class="badge">🏆 Xin học bổng</span>
-            <span class="badge">💼 Tìm kiếm việc làm</span>
+    <div class="hero">
+        <!-- Ảnh đại diện minh họa nữ sinh -->
+        <img class="avatar-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='av' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f9a8d4'/%3E%3Cstop offset='100%25' stop-color='%23db2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='240' fill='url(%23av)'/%3E%3Ccircle cx='120' cy='85' r='44' fill='%2331102f'/%3E%3Cpath d='M76 85c0 30-10 55-18 72h124c-8-17-18-42-18-72z' fill='%2331102f'/%3E%3Ccircle cx='120' cy='92' r='31' fill='%23ffedd5'/%3E%3Cpath d='M92 84c10-14 46-14 56 0-6-20-50-20-56 0z' fill='%2331102f'/%3E%3Ccircle cx='109' cy='93' r='3' fill='%231e293b'/%3E%3Ccircle cx='131' cy='93' r='3' fill='%231e293b'/%3E%3Cpath d='M113 105q7 6 14 0' stroke='%23db2777' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M62 225c8-48 34-70 58-70s50 22 58 70z' fill='%23ffffff'/%3E%3Cpath d='M104 155l16 24 16-24z' fill='%23f472b6'/%3E%3C/svg%3E" alt="Ảnh đại diện Nguyễn Đoàn Phương Duyên">
+        <h1>Xin chào, tôi là Nguyễn Đoàn Phương Duyên</h1>
+        <p>Một học sinh yêu thích môn Tin học, năng động và chủ động trau dồi kỹ năng thiết kế, trình bày thông tin và phát triển sản phẩm học tập số.</p>
+        <div class="hero-actions">
+            <a class="btn-main" href="#projects">XEM DỰ ÁN CỦA TÔI</a>
+            <a class="btn-outline" href="#contact">LIÊN HỆ NGAY</a>
         </div>
-        <h1>Xin chào, mình là Nguyễn Đoàn Phương Duyên</h1>
-        <p>Học sinh lớp 12C1 | Hồ sơ cá nhân tổng hợp định hướng xét tuyển Đại học, hồ sơ xin học bổng và năng lực tìm kiếm việc làm, thực tập.</p>
-        <button class="btn" onclick="sayHello()">Kết nối với mình</button>
+        <div class="social-row">
+            <span>🎓 12C1</span>
+            <span>💻 GitHub Pages</span>
+            <span>✨ Portfolio</span>
+        </div>
     </div>
 
-    <section id="goals">
-        <div class="banner-box banner-goals">
-            <span class="banner-tag">BANNER MỤC TIÊU</span>
-            <h4>Định hướng học tập &amp; phát triển bản thân</h4>
-            <p>Tuyển sinh Đại học • Xin học bổng • Tìm kiếm việc làm</p>
+    <section id="about">
+        <!-- Ảnh Banner Giới thiệu & Mục tiêu -->
+        <img class="banner-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 280'%3E%3Cdefs%3E%3ClinearGradient id='b1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e1b4b'/%3E%3Cstop offset='50%25' stop-color='%23831843'/%3E%3Cstop offset='100%25' stop-color='%23db2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1000' height='280' fill='url(%23b1)'/%3E%3Ccircle cx='860' cy='60' r='120' fill='%23f472b6' fill-opacity='0.2'/%3E%3Crect x='90' y='55' width='220' height='145' rx='12' fill='%230f172a' stroke='%23f9a8d4' stroke-width='3'/%3E%3Crect x='110' y='78' width='120' height='12' rx='6' fill='%23f59e0b'/%3E%3Crect x='110' y='102' width='175' height='10' rx='5' fill='%23f472b6'/%3E%3Crect x='110' y='122' width='150' height='10' rx='5' fill='%2338bdf8'/%3E%3Crect x='110' y='142' width='165' height='10' rx='5' fill='%23a78bfa'/%3E%3Crect x='65' y='200' width='270' height='16' rx='8' fill='%23cbd5e1'/%3E%3Crect x='360' y='95' width='115' height='120' rx='12' fill='%23ffffff'/%3E%3Crect x='376' y='115' width='83' height='55' rx='6' fill='%23fce7f3'/%3E%3Ccircle cx='417' cy='142' r='16' fill='%23db2777'/%3E%3Ctext x='540' y='125' font-family='Segoe UI, sans-serif' font-size='32' font-weight='bold' fill='%23ffffff'%3EGIỚI THIỆU &amp; MỤC TIÊU%3C/text%3E%3Ctext x='540' y='168' font-family='Segoe UI, sans-serif' font-size='20' fill='%23fbcfe8'%3ETuyển sinh Đại học • Học bổng • Sáng tạo số%3C/text%3E%3C/svg%3E" alt="Banner Giới thiệu và Mục tiêu">
+        <div class="intro-box">
+            <h2>Xin chào! Tôi là Phương Duyên</h2>
+            <p>Tôi là học sinh lớp 12C1 với niềm yêu thích môn Tin học và các sản phẩm trực quan phục vụ học tập. Mục tiêu của tôi là áp dụng kiến thức đã học để tạo ra các trang web, tài liệu và dự án rõ ràng, hữu ích.</p>
+            <p>Kỹ năng cốt lõi của tôi bao gồm: HTML5, CSS3, JavaScript cơ bản, thiết kế slide/poster và tổng hợp tài liệu ôn tập. Tôi luôn tìm kiếm cơ hội để phát triển và tham gia vào các dự án thực hành.</p>
+            <a class="btn-resume" href="#skills">TẢI TÓM TẮT (RESUME) ↓</a>
         </div>
-        <h3 class="title">Mục tiêu trọng tâm</h3>
-        <div class="grid">
-            <div class="card highlight">
-                <h4>🎓 Tuyển sinh Đại học</h4>
-                <p>Tập trung ôn luyện vững vàng cho kỳ thi Tốt nghiệp THPT và các phương thức xét tuyển để trúng tuyển ngành học phù hợp.</p>
+    </section>
+
+    <section id="skills" class="skills-wrap">
+        <!-- Ảnh Banner Kỹ năng chuyên môn -->
+        <img class="banner-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 280'%3E%3Cdefs%3E%3ClinearGradient id='b2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23500724'/%3E%3Cstop offset='55%25' stop-color='%23be185d'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1000' height='280' fill='url(%23b2)'/%3E%3Crect x='95' y='60' width='310' height='160' rx='14' fill='%23ffffff' fill-opacity='0.14' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='2'/%3E%3Crect x='120' y='88' width='260' height='18' rx='9' fill='%23ffffff' fill-opacity='0.25'/%3E%3Crect x='120' y='88' width='230' height='18' rx='9' fill='%23fbbf24'/%3E%3Crect x='120' y='128' width='260' height='18' rx='9' fill='%23ffffff' fill-opacity='0.25'/%3E%3Crect x='120' y='128' width='195' height='18' rx='9' fill='%2338bdf8'/%3E%3Crect x='120' y='168' width='260' height='18' rx='9' fill='%23ffffff' fill-opacity='0.25'/%3E%3Crect x='120' y='168' width='220' height='18' rx='9' fill='%23f472b6'/%3E%3Ctext x='460' y='125' font-family='Segoe UI, sans-serif' font-size='32' font-weight='bold' fill='%23ffffff'%3EKỸ NĂNG &amp; THẾ MẠNH%3C/text%3E%3Ctext x='460' y='168' font-family='Segoe UI, sans-serif' font-size='20' fill='%23fef3c7'%3EHTML/CSS • JavaScript • Thiết kế &amp; Làm việc nhóm%3C/text%3E%3C/svg%3E" alt="Banner Kỹ năng và Thế mạnh">
+
+        <h2 class="section-heading">Kỹ năng chuyên môn</h2>
+
+        <div class="skill-item">
+            <div class="skill-top">
+                <span>HTML &amp; CSS</span>
+                <span class="skill-percent">90%</span>
             </div>
-            <div class="card highlight">
-                <h4>🏆 Xin học bổng</h4>
-                <p>Duy trì kết quả học tập tốt, phát triển sản phẩm cá nhân và tham gia hoạt động nổi bật để ứng tuyển các suất học bổng.</p>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: 90%;"></div>
             </div>
-            <div class="card highlight">
-                <h4>💼 Tìm kiếm việc làm</h4>
-                <p>Chủ động trau dồi kỹ năng tin học, làm việc nhóm và khả năng tự học để tìm kiếm cơ hội thực tập hoặc công việc phù hợp.</p>
+        </div>
+
+        <div class="skill-item">
+            <div class="skill-top">
+                <span>JavaScript (Cơ bản)</span>
+                <span class="skill-percent">75%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: 75%;"></div>
+            </div>
+        </div>
+
+        <div class="skill-item">
+            <div class="skill-top">
+                <span>Làm việc nhóm &amp; Trình bày</span>
+                <span class="skill-percent">85%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: 85%;"></div>
+            </div>
+        </div>
+
+        <div class="career-box">
+            <h3>◎ MỤC TIÊU NGHỀ NGHIỆP</h3>
+            <p>Mục tiêu ngắn hạn là hoàn thành tốt chương trình lớp 12, trúng tuyển ngành học phù hợp và trau dồi thêm kỹ năng thiết kế giao diện web. Dài hạn, mong muốn trở thành một chuyên gia phát triển ứng dụng web và sản phẩm số toàn diện.</p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <!-- Ảnh Banner Dự án tiêu biểu -->
+        <img class="banner-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 280'%3E%3Cdefs%3E%3ClinearGradient id='b3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2331102f'/%3E%3Cstop offset='50%25' stop-color='%239d174d'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1000' height='280' fill='url(%23b3)'/%3E%3Crect x='90' y='55' width='125' height='170' rx='12' fill='%23ffffff'/%3E%3Crect x='106' y='75' width='93' height='60' rx='6' fill='%23fbcfe8'/%3E%3Crect x='106' y='148' width='75' height='12' rx='6' fill='%23db2777'/%3E%3Crect x='106' y='170' width='90' height='10' rx='5' fill='%23cbd5e1'/%3E%3Crect x='235' y='45' width='125' height='180' rx='12' fill='%23ffffff'/%3E%3Crect x='251' y='65' width='93' height='65' rx='6' fill='%23dbeafe'/%3E%3Crect x='251' y='143' width='80' height='12' rx='6' fill='%232563eb'/%3E%3Crect x='251' y='165' width='90' height='10' rx='5' fill='%23cbd5e1'/%3E%3Ctext x='420' y='125' font-family='Segoe UI, sans-serif' font-size='32' font-weight='bold' fill='%23ffffff'%3ESẢN PHẨM &amp; DỰ ÁN TIÊU BIỂU%3C/text%3E%3Ctext x='420' y='168' font-family='Segoe UI, sans-serif' font-size='20' fill='%23fce7f3'%3ESlide • Sơ đồ tư duy • Đề cương • Website cá nhân%3C/text%3E%3C/svg%3E" alt="Banner Sản phẩm và Dự án tiêu biểu">
+
+        <h2 class="section-heading">CÁC DỰ ÁN ĐÃ THỰC HIỆN</h2>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <img class="project-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340'%3E%3Cdefs%3E%3ClinearGradient id='p1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='340' fill='url(%23p1)'/%3E%3Crect x='110' y='50' width='380' height='220' rx='16' fill='%23ffffff'/%3E%3Crect x='140' y='80' width='170' height='20' rx='8' fill='%23db2777'/%3E%3Crect x='140' y='118' width='150' height='12' rx='6' fill='%23cbd5e1'/%3E%3Crect x='140' y='140' width='130' height='12' rx='6' fill='%23cbd5e1'/%3E%3Crect x='335' y='85' width='125' height='145' rx='10' fill='%23fdf2f8'/%3E%3Crect x='355' y='160' width='20' height='55' rx='4' fill='%23ec4899'/%3E%3Crect x='387' y='130' width='20' height='85' rx='4' fill='%23f59e0b'/%3E%3Crect x='419' y='105' width='20' height='110' rx='4' fill='%233b82f6'/%3E%3Crect x='140' y='185' width='115' height='36' rx='8' fill='%23f59e0b'/%3E%3C/svg%3E" alt="Ảnh minh họa Slide Thuyết trình và Poster">
+                <div class="project-body">
+                    <h4>Slide Thuyết trình &amp; Poster</h4>
+                    <div class="tech-line">PowerPoint | Thiết kế trực quan</div>
+                    <p>Thiết kế bài trình chiếu và poster trình bày các chủ đề học tập, giúp phần thuyết trình trên lớp mạch lạc và dễ theo dõi.</p>
+                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img class="project-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340'%3E%3Cdefs%3E%3ClinearGradient id='p2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ec4899'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='340' fill='url(%23p2)'/%3E%3Cline x1='300' y1='170' x2='155' y2='95' stroke='%23ffffff' stroke-width='6'/%3E%3Cline x1='300' y1='170' x2='445' y2='95' stroke='%23ffffff' stroke-width='6'/%3E%3Cline x1='300' y1='170' x2='155' y2='245' stroke='%23ffffff' stroke-width='6'/%3E%3Cline x1='300' y1='170' x2='445' y2='245' stroke='%23ffffff' stroke-width='6'/%3E%3Ccircle cx='300' cy='170' r='52' fill='%23ffffff'/%3E%3Ccircle cx='300' cy='170' r='36' fill='%23db2777'/%3E%3Crect x='100' y='68' width='110' height='54' rx='12' fill='%23ffffff'/%3E%3Crect x='390' y='68' width='110' height='54' rx='12' fill='%23ffffff'/%3E%3Crect x='100' y='218' width='110' height='54' rx='12' fill='%23ffffff'/%3E%3Crect x='390' y='218' width='110' height='54' rx='12' fill='%23ffffff'/%3E%3C/svg%3E" alt="Ảnh minh họa Sơ đồ Tư duy">
+                <div class="project-body">
+                    <h4>Sơ đồ Tư duy &amp; Bản đồ Khái niệm</h4>
+                    <div class="tech-line">Hệ thống hóa kiến thức | Ghi chú</div>
+                    <p>Hệ thống hóa kiến thức môn học thành các nhánh ý chính, mốc thời gian và mối liên hệ rõ ràng để ôn tập nhanh trước kỳ thi.</p>
+                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img class="project-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340'%3E%3Cdefs%3E%3ClinearGradient id='p3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23be185d'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='340' fill='url(%23p3)'/%3E%3Crect x='155' y='45' width='290' height='250' rx='16' fill='%23ffffff'/%3E%3Crect x='155' y='45' width='36' height='250' rx='8' fill='%23831843'/%3E%3Crect x='215' y='80' width='195' height='18' rx='7' fill='%23db2777'/%3E%3Crect x='215' y='118' width='180' height='12' rx='6' fill='%23cbd5e1'/%3E%3Crect x='215' y='142' width='190' height='12' rx='6' fill='%23cbd5e1'/%3E%3Crect x='215' y='166' width='155' height='12' rx='6' fill='%23cbd5e1'/%3E%3Crect x='215' y='204' width='110' height='46' rx='10' fill='%23fef3c7' stroke='%23f59e0b' stroke-width='3'/%3E%3Cpath d='M245 227l14 14 28-28' stroke='%23d97706' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="Ảnh minh họa Sổ tay Tổng hợp và Đề cương">
+                <div class="project-body">
+                    <h4>Sổ tay Tổng hợp &amp; Đề cương</h4>
+                    <div class="tech-line">Tài liệu học tập | Ôn luyện 12</div>
+                    <p>Biên soạn tài liệu tóm tắt trọng tâm, câu hỏi luyện tập và ghi chú kiến thức cốt lõi phục vụ quá trình ôn luyện lớp 12.</p>
+                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img class="project-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 340'%3E%3Cdefs%3E%3ClinearGradient id='p4' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234c1d95'/%3E%3Cstop offset='100%25' stop-color='%23db2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='340' fill='url(%23p4)'/%3E%3Crect x='110' y='45' width='380' height='220' rx='14' fill='%230f172a' stroke='%23f9a8d4' stroke-width='3'/%3E%3Ccircle cx='138' cy='70' r='7' fill='%23fb7185'/%3E%3Ccircle cx='160' cy='70' r='7' fill='%23fbbf24'/%3E%3Ccircle cx='182' cy='70' r='7' fill='%2334d399'/%3E%3Crect x='145' y='102' width='140' height='14' rx='7' fill='%23f472b6'/%3E%3Crect x='145' y='130' width='240' height='12' rx='6' fill='%2338bdf8'/%3E%3Crect x='145' y='154' width='200' height='12' rx='6' fill='%23a78bfa'/%3E%3Crect x='145' y='188' width='130' height='36' rx='8' fill='%23f59e0b'/%3E%3Crect x='80' y='265' width='440' height='18' rx='9' fill='%23e2e8f0'/%3E%3C/svg%3E" alt="Ảnh minh họa Trang Web Giới thiệu Bản thân">
+                <div class="project-body">
+                    <h4>Trang Web Giới thiệu Bản thân</h4>
+                    <div class="tech-line">HTML5 | CSS3 | JavaScript</div>
+                    <p>Xây dựng giao diện hồ sơ cá nhân đáp ứng nhiều màn hình và xuất bản trực tuyến trên GitHub Pages để chia sẻ thông tin.</p>
+                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="skills" style="background: #f1f5f9;">
-        <div class="banner-box banner-skills">
-            <span class="banner-tag">BANNER KỸ NĂNG</span>
-            <h4>Năng lực nền tảng &amp; công nghệ số</h4>
-            <p>Kiến thức môn học • Tin học văn phòng &amp; Web • Làm việc nhóm</p>
-        </div>
-        <h3 class="title">Kỹ năng &amp; Thế mạnh</h3>
-        <div class="grid">
-            <div class="card">
+    <footer id="contact">
+        <p><strong>Nguyễn Đoàn Phương Duyên</strong> • Lớp 12C1 (2026 - 2027)</p>
+        <p class="sub">Email: phuongduyen12c1@gmail.com | Hồ sơ năng lực cá nhân</p>
+    </footer>
+
+</body>
+</html>
